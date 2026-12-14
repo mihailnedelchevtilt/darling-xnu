@@ -301,6 +301,8 @@ sysctl_handler(handle_cpufrequency)
 	int freq = 2400000;
 	char buf[16];
 
+	sysctl_handle_size(sizeof(int));
+
 	if (read_string("/sys/bus/cpu/devices/cpu0/cpufreq/cpuinfo_max_freq", buf, sizeof(buf)))
 		freq = __simple_atoi(buf, NULL);
 	*((int*) old) = freq;
